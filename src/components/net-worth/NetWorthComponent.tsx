@@ -11,6 +11,7 @@ const NetWorthComponent = (props: { dataPoints: Map<string, number>; }) => {
         <div className="net-worth-big">
           <h1>Net worth</h1>
           <h1>{Utils.formatDollar(dataPoints.get("net-worth"))}</h1>
+          <h1>[{Utils.formatInr(dataPoints.get("net-worth") * dataPoints.get("fx-cad-inr"))}]</h1>
         </div>
         <div className="net-worth-grid">
           <div className="net-worth-item">
@@ -32,6 +33,11 @@ const NetWorthComponent = (props: { dataPoints: Map<string, number>; }) => {
             <h2>Other</h2>
             <h2>{Utils.formatDollar(dataPoints.get("other"))}</h2>
             <h3>{Utils.getPercentage(dataPoints.get("other"), totalVal)}</h3>
+          </div>
+          <div className="net-worth-item">
+            <h2>Gold</h2>
+            <h2>{Utils.formatDollar(dataPoints.get("gold"))}</h2>
+            <h3>{Utils.getPercentage(dataPoints.get("gold"), totalVal)}</h3>
           </div>
         </div>
       </div>
