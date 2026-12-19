@@ -23,6 +23,7 @@ import PortfolioHeadingAtAGlance from "../components/portfolio/PortfolioHeadingA
 import SellLedgerComponent from "../components/portfolio/SellLedgerComponent.tsx";
 import DivLedgerComponent from "../components/portfolio/DivLedgerComponent.tsx";
 import RegisteredContributionLedgerComponent from "../components/portfolio/RegisteredContributionLedgerComponent.tsx";
+import PortfolioBankingDataComponent from "../components/portfolio/PortfolioBankingDataComponent.tsx";
 
 
 const Portfolio = () => {
@@ -91,6 +92,9 @@ const Portfolio = () => {
           {<GicAggregatorComponent/>}
         </div>
         {<PortfolioGicValuationDataComponent/>}
+
+        <h2 className="market-breakdown-title">Banking</h2>
+        {<PortfolioBankingDataComponent/>}
 
         <h2 className="market-breakdown-title">Registered Accounts</h2>
         <h2 className="account-section-heading">TFSA</h2>

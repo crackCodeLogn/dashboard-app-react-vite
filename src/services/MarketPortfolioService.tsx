@@ -26,6 +26,8 @@ const PORTFOLIO_MARKET_SELL_PNL: string = "/portfolio/market/sell/pnl";
 const PORTFOLIO_MARKET_ALL_DIVIDENDS_RX: string = "/portfolio/market/dividends/all";
 const PORTFOLIO_REGISTERED_ALL_CONTRIBUTIONS: string = "/portfolio/registered/usage/";
 const PORTFOLIO_REFRESH: string = "/portfolio/reload/v2k";
+const PORTFOLIO_BANKING: string = "/portfolio/banking?ccy=CAD";
+
 
 function generateApi(timeout: number, useProto: boolean): AxiosInstance {
   return axios.create({
@@ -274,4 +276,9 @@ export const fetchAllRegisteredContributions = async (
   timeout: number = 30000,
   useProto: boolean = true) => {
   return fetch(timeout, useProto, PORTFOLIO_REGISTERED_ALL_CONTRIBUTIONS + accountType);
+};
+
+export const fetchBankingData = async (timeout: number = 3000,
+                                       useProto: boolean = true) => {
+  return fetch(timeout, useProto, PORTFOLIO_BANKING);
 };

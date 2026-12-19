@@ -1,0 +1,211 @@
+
+.banking-wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-align: left;
+}
+
+/* Grand Total Bar */
+.portfolio-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.35rem;
+    margin-bottom: 1.25rem;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.portfolio-summary-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    text-align: left;
+}
+
+.portfolio-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+}
+
+.portfolio-counts {
+    font-size: 2rem;
+    color: #4b5563;
+}
+
+.portfolio-grand-total {
+    font-size: 1.5rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* Each horizontal row matches the tallest bank card in THAT row */
+.banking-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.bank-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+    text-align: left;
+}
+
+/* Bank Heading */
+.bank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.bank-header-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    min-width: 0;
+    text-align: left;
+}
+
+.bank-name {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 650;
+    color: #111827;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.bank-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+}
+
+.bank-ifsc {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+    letter-spacing: 0.04em;
+}
+
+.bank-account-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #374151;
+    font-variant-numeric: tabular-nums;
+}
+
+.bank-total {
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+    margin-left: auto;
+}
+
+/* Accounts List */
+.accounts-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.account-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.15s ease;
+}
+
+.account-row:last-child {
+    border-bottom: none;
+}
+
+.account-row:hover {
+    background-color: #f9fafb;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+}
+
+.account-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1f2937;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.account-number {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    text-align: left;
+}
+
+.account-balance {
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+    margin-left: auto;
+}
+
+/* Aesthetic Positive / Negative Colors */
+.amount-positive {
+    color: #059669;
+}
+
+.amount-negative {
+    color: #dc2626;
+}
+
+.account-row-empty,
+.banking-loading,
+.banking-empty {
+    padding: 1rem 1.25rem;
+    color: #6b7280;
+    font-size: 0.9rem;
+    text-align: left;
+}

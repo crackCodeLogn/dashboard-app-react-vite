@@ -10,13 +10,25 @@ message Bank {
   string IFSC = 3;
   string contactNumber = 4;
   bool isActive = 5;
-  string countryCode = 6;
+  // Deprecated: Use `ccd` (field 10) instead.
+  string countryCode = 6 [deprecated = true];
   string externalId = 7;
+
+  double minBalance = 8;
+  double maxBalance = 9;
+  // Replaces `countryCode`
+  CountryCode ccd = 10;
 }
 
 enum BankType {
   GOVT = 0;
   PRIVATE = 1;
+}
+
+enum CountryCode {
+  CA = 0;
+  IN = 1;
+  US = 2;
 }
 
 message BankList {
@@ -43,6 +55,10 @@ message BankAccount {
   CurrencyCode ccy = 15;
   string note = 16;
   string externalId = 17;
+  string userId = 18;
+
+  double minBalance = 19;
+  double maxBalance = 20;
 }
 
 enum CurrencyCode {
@@ -65,6 +81,7 @@ enum BankAccountType {
   GIC = 10;     // guaranteed investment certificate involved
   CASH_R = 11;  // real physical cash
   GOLD_R = 12;  // real physical gold - distant thought :D
+  EMER = 13;    // emergency
 }
 
 message BankAccounts {
@@ -75,5 +92,6 @@ enum FilterBy {
   ALL = 0;
   NAME = 1;
   IFSC = 2;
-  CCY = 3;
+  CCY = 3; // country currency - for Bank Account
+  CCD = 4; // country code - for Bank
 }
