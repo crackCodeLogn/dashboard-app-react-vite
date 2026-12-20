@@ -27,6 +27,7 @@ const PORTFOLIO_MARKET_ALL_DIVIDENDS_RX: string = "/portfolio/market/dividends/a
 const PORTFOLIO_REGISTERED_ALL_CONTRIBUTIONS: string = "/portfolio/registered/usage/";
 const PORTFOLIO_REFRESH: string = "/portfolio/reload/v2k";
 const PORTFOLIO_BANKING: string = "/portfolio/banking?ccy=CAD";
+const PORTFOLIO_EMERGENCY_FUND: string = "/portfolio/banking/emergency?ccy=CAD";
 
 
 function generateApi(timeout: number, useProto: boolean): AxiosInstance {
@@ -281,4 +282,9 @@ export const fetchAllRegisteredContributions = async (
 export const fetchBankingData = async (timeout: number = 3000,
                                        useProto: boolean = true) => {
   return fetch(timeout, useProto, PORTFOLIO_BANKING);
+};
+
+export const fetchEmergencyFund = async (timeout: number = 3000,
+                                         useProto: boolean = true) => {
+  return fetch(timeout, useProto, PORTFOLIO_EMERGENCY_FUND);
 };

@@ -100,7 +100,7 @@ const PortfolioBankingDataComponent = () => {
   return (
     <>
       {banks && bankAccounts ? (
-        <BankingDataComponent banks={banks} bankAccounts={bankAccounts}/>
+        <BankingDataComponent banks={banks} bankAccounts={bankAccounts} showBank={true}/>
       ) : (
         <CustomError errorMsg={!errorMsg ? "No Banking data fetched" : errorMsg}/>
       )}

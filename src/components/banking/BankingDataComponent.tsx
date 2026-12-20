@@ -5,6 +5,7 @@ import "./BankingDataComponent.css";
 interface BankingDataComponentProps {
   banks: Bank[];
   bankAccounts: BankAccount[];
+  showBank: boolean;
 }
 
 interface GroupedBank {
@@ -23,7 +24,7 @@ const formatCurrency = (amount: number): string => {
   return amount < 0 ? `-${absFormatted}` : `+${absFormatted}`;
 };
 
-const BankingDataComponent = ({banks, bankAccounts}: BankingDataComponentProps) => {
+const BankingDataComponent = ({banks, bankAccounts, showBank}: BankingDataComponentProps) => {
   const groupedBanks = useMemo<GroupedBank[]>(() => {
     const accountsByIfsc = new Map<string, BankAccount[]>();
 
@@ -67,7 +68,11 @@ const BankingDataComponent = ({banks, bankAccounts}: BankingDataComponentProps) 
         <div className="portfolio-summary-meta">
           {/*<span className="portfolio-label">Grand Total</span>*/}
           <span className="portfolio-counts">
-            {groupedBanks.length} {groupedBanks.length === 1 ? "bank" : "banks"} ·{" "}
+            {showBank && (
+              <>
+                {groupedBanks.length} {groupedBanks.length === 1 ? "bank" : "banks"} ·{" "}
+              </>
+            )}
             {bankAccounts.length} {bankAccounts.length === 1 ? "account" : "accounts"}
           </span>
         </div>
@@ -84,22 +89,26 @@ const BankingDataComponent = ({banks, bankAccounts}: BankingDataComponentProps) 
       <div className="banking-container">
         {groupedBanks.map(({bank, accounts, totalBalance}) => (
           <section key={bank.IFSC} className="bank-card">
-            <header className="bank-header">
-              <div className="bank-header-info">
-                <h2 className="bank-name">{bank.name}</h2>
-                <div className="bank-meta-row">
-                  <span className="bank-ifsc">{bank.IFSC}</span>
-                  <span className="bank-account-count">[{accounts.length}]</span>
-                </div>
-              </div>
-              <div
-                className={`bank-total ${
-                  totalBalance >= 0 ? "amount-positive" : "amount-negative"
-                }`}
-              >
-                {formatCurrency(totalBalance)}
-              </div>
-            </header>
+            {showBank && (
+              <>
+                <header className="bank-header">
+                  <div className="bank-header-info">
+                    <h2 className="bank-name">{bank.name}</h2>
+                    <div className="bank-meta-row">
+                      <span className="bank-ifsc">{bank.IFSC}</span>
+                      <span className="bank-account-count">[{accounts.length}]</span>
+                    </div>
+                  </div>
+                  <div
+                    className={`bank-total ${
+                      totalBalance >= 0 ? "amount-positive" : "amount-negative"
+                    }`}
+                  >
+                    {formatCurrency(totalBalance)}
+                  </div>
+                </header>
+              </>
+            )}
 
             <div className="accounts-list">
               {accounts.length === 0 ? (

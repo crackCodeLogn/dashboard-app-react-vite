@@ -24,6 +24,7 @@ import SellLedgerComponent from "../components/portfolio/SellLedgerComponent.tsx
 import DivLedgerComponent from "../components/portfolio/DivLedgerComponent.tsx";
 import RegisteredContributionLedgerComponent from "../components/portfolio/RegisteredContributionLedgerComponent.tsx";
 import PortfolioBankingDataComponent from "../components/portfolio/PortfolioBankingDataComponent.tsx";
+import PortfolioEmergencyFundDataComponent from "../components/portfolio/PortfolioEmergencyFundDataComponent.tsx";
 
 
 const Portfolio = () => {
@@ -95,6 +96,9 @@ const Portfolio = () => {
 
         <h2 className="market-breakdown-title">Banking</h2>
         {<PortfolioBankingDataComponent/>}
+
+        <h2 className="market-breakdown-title">Emergency Funds</h2>
+        {<PortfolioEmergencyFundDataComponent/>}
 
         <h2 className="market-breakdown-title">Registered Accounts</h2>
         <h2 className="account-section-heading">TFSA</h2>

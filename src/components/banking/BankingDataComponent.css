@@ -55,11 +55,19 @@
 /* Each horizontal row matches the tallest bank card in THAT row */
 .banking-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    justify-content: center;
     grid-auto-rows: auto;
     align-items: stretch;
     gap: 1.25rem;
     width: 100%;
+}
+
+/* Target the direct child cards inside the container */
+.banking-container > * {
+    max-width: 480px;
+    width: 100%;
+    justify-self: center; /* Centers the card inside its stretched grid track */
 }
 
 .bank-card {
