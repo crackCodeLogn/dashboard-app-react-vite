@@ -18,7 +18,7 @@ export interface Performer {
 }
 
 // New types for sorting
-type SortKey = 'pnl' | 'pnlPercent' | 'instrument' | 'none';
+type SortKey = 'pnl' | 'pnlPercent' | 'instrument' | 'qty' | 'none';
 type SortDirection = 'asc' | 'desc';
 
 const N_STEPS = [10, 15, 25, 50, 75, 100];
@@ -207,9 +207,14 @@ const PortfolioMarketPerformersComponent = (props: { accountType: string }) => {
             >
               Instrument <span className="sort-indicator">{getSortIcon('instrument', sortState)}</span>
             </th>
-            <th className="right-align">Qty</th>
+            <th
+              onClick={() => handleSort(listType, 'qty')}
+              className="right-align sortable">Qty <span
+              className="sort-indicator">{getSortIcon('qty', sortState)}</span></th>
             <th className="right-align">Book Cost</th>
             <th className="right-align">Current Value</th>
+            <th className="right-align">ACB</th>
+            <th className="right-align">Live</th>
             <th
               onClick={() => handleSort(listType, 'pnlPercent')}
               className="right-align sortable"
@@ -237,6 +242,8 @@ const PortfolioMarketPerformersComponent = (props: { accountType: string }) => {
                 <td className="right-align">{Utils.yValueFormat(p.qty)}</td>
                 <td className="right-align">{Utils.formatDollar(p.bookCost)}</td>
                 <td className="right-align">{Utils.formatDollar(p.currentValue)}</td>
+                <td className="right-align">{Utils.formatDollar(p.bookCost / p.qty)}</td>
+                <td className="right-align">{Utils.formatDollar(p.currentValue / p.qty)}</td>
                 {/* P&L (%) Column with colored icon */}
                 <td className={`right-align`}>
                   <span className={`pnl-icon ${pnlClass}`}>{icon}</span>
